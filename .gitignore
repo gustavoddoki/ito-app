@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dev.db
+backend/dev.db
+dev_solana_test.db
+devnet_validation.db
+backend/migration_check.db
+backend/migration_upgrade_check.db
+test_smoke.db
+backend/fiscal_migration_check_new.db
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/node_modules/
+frontend/.next/
+
+# Env
+.env
+.env.local
+
+# Local Solana keys
+.keys/
+backend/.keys/
+tools/.solana-cli/
+*.keypair.json
+
+# Logs
+*.log
+*.err
+
+# --- adicionado no import inicial ---
+# qualquer banco local, nao so os listados acima
+*.db
+*.sqlite
+*.sqlite3
+
+# anexos e estado local de ferramentas
+.codex-remote-attachments/
+.claude/
+.agents/
+*.pyc
+
+# reforco: nenhuma chave, em qualquer caminho
+**/.keys/
+**/*.keypair.json
+*.env
+!.env.example
+
+# cache de build do TypeScript
+*.tsbuildinfo

@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: benefits
+      POSTGRES_USER: benefits
+      POSTGRES_PASSWORD: benefits
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://benefits:benefits@db:5432/benefits
+      AUTO_CREATE_TABLES: "true"
+      BLOCKCHAIN_MODE: simulated
+      SOLANA_CLUSTER: devnet
+      AUTH_SECRET: ${AUTH_SECRET:-local-compose-auth-secret}
+      QR_SIGNING_SECRET: ${QR_SIGNING_SECRET:-local-compose-qr-secret}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-local-admin}
+      DAILY_CUSTOMER_TOKEN_LIMIT: ${DAILY_CUSTOMER_TOKEN_LIMIT:-100000}
+      DAILY_PROGRAM_TOKEN_LIMIT: ${DAILY_PROGRAM_TOKEN_LIMIT:-1000000}
+      PURCHASE_SCAN_DEVICE_DAILY_LIMIT: ${PURCHASE_SCAN_DEVICE_DAILY_LIMIT:-20}
+      HELIUS_WEBHOOK_SECRET: ${HELIUS_WEBHOOK_SECRET:-local-helius-secret}
+      SETTLEMENT_INTERVAL_SECONDS: ${SETTLEMENT_INTERVAL_SECONDS:-3600}
+      FEE_PAYER_DAILY_LAMPORTS_LIMIT: ${FEE_PAYER_DAILY_LAMPORTS_LIMIT:-10000000}
+      FEE_PAYER_MINIMUM_BALANCE_LAMPORTS: ${FEE_PAYER_MINIMUM_BALANCE_LAMPORTS:-50000000}
+      SOLANA_ESTIMATED_FEE_LAMPORTS: ${SOLANA_ESTIMATED_FEE_LAMPORTS:-5000}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://benefits:benefits@db:5432/benefits
+      AUTO_CREATE_TABLES: "true"
+      BLOCKCHAIN_MODE: simulated
+      SOLANA_CLUSTER: devnet
+      AUTH_SECRET: ${AUTH_SECRET:-local-compose-auth-secret}
+      QR_SIGNING_SECRET: ${QR_SIGNING_SECRET:-local-compose-qr-secret}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-local-admin}
+      DAILY_CUSTOMER_TOKEN_LIMIT: ${DAILY_CUSTOMER_TOKEN_LIMIT:-100000}
+      DAILY_PROGRAM_TOKEN_LIMIT: ${DAILY_PROGRAM_TOKEN_LIMIT:-1000000}
+      PURCHASE_SCAN_DEVICE_DAILY_LIMIT: ${PURCHASE_SCAN_DEVICE_DAILY_LIMIT:-20}
+      HELIUS_WEBHOOK_SECRET: ${HELIUS_WEBHOOK_SECRET:-local-helius-secret}
+      SETTLEMENT_INTERVAL_SECONDS: ${SETTLEMENT_INTERVAL_SECONDS:-3600}
+      FEE_PAYER_DAILY_LAMPORTS_LIMIT: ${FEE_PAYER_DAILY_LAMPORTS_LIMIT:-10000000}
+      FEE_PAYER_MINIMUM_BALANCE_LAMPORTS: ${FEE_PAYER_MINIMUM_BALANCE_LAMPORTS:-50000000}
+      SOLANA_ESTIMATED_FEE_LAMPORTS: ${SOLANA_ESTIMATED_FEE_LAMPORTS:-5000}
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

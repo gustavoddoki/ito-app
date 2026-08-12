@@ -1,0 +1,574 @@
+# ITO — Identidade Visual da Marca
+
+## 1. Visão geral
+
+**ITO** é uma plataforma de fidelidade e recompensas que conecta compras, pessoas e estabelecimentos em uma rede de valor.
+
+A identidade visual foi construída para transmitir quatro atributos principais:
+
+- **Conexão**
+- **Continuidade**
+- **Recompensa**
+- **Simplicidade**
+
+A marca deve parecer moderna e tecnológica, mas também humana, próxima e fácil de compreender. O sistema visual evita uma estética excessivamente financeira ou relacionada a criptoativos.
+
+### Frase principal
+
+> **Recompensas que conectam.**
+
+### Mensagem institucional
+
+> ITO conecta compras, pessoas e lojas em uma rede de valor que gera benefícios para todos.
+
+---
+
+## 2. Conceito visual
+
+O conceito central da identidade é o **fio que conecta a origem ao destino**.
+
+Esse sistema é formado por três elementos:
+
+1. **Ponto preenchido**  
+   Representa a origem, o início da jornada ou a primeira interação.
+
+2. **Fio**  
+   Representa a conexão, a continuidade, o relacionamento e o percurso entre compras e recompensas.
+
+3. **Círculo vazado**  
+   Representa o destino, o benefício alcançado ou a recompensa.
+
+A lógica visual pode ser resumida como:
+
+> **Origem → conexão → recompensa**
+
+---
+
+## 3. Logotipo principal
+
+O logotipo é composto pelo nome **ito**, escrito em letras minúsculas, acompanhado pelo sistema de conexão.
+
+### Construção
+
+- As letras são pretas.
+- O pingo do **i** é vermelho.
+- O pingo deve estar centralizado sobre a haste do **i**.
+- O ponto deve ficar visualmente alinhado à altura da barra horizontal do **t**.
+- Dentro do **o**, há um círculo vermelho vazado.
+- O diâmetro externo do círculo vazado deve ser igual ao diâmetro do pingo do **i**.
+- Um fio vermelho parte da lateral direita do pingo do **i**.
+- O fio percorre uma trajetória orgânica e não linear.
+- O fio passa **por trás das letras**, nunca por cima.
+- O fio termina ao tocar a borda do círculo vazado dentro do **o**.
+- O fio não deve continuar até o centro do círculo.
+
+### Trajetória recomendada
+
+A trajetória principal deve:
+
+- sair suavemente do pingo do **i**;
+- descer em uma curva contínua;
+- contornar visualmente o **t** por baixo;
+- seguir em direção ao **o**;
+- aproximar-se do círculo vazado com uma curva suave;
+- encerrar-se de maneira tangencial em sua borda.
+
+A curva deve parecer natural e controlada. Ela não deve ser excessivamente ondulada nem parecer uma linha reta improvisada.
+
+### Hierarquia
+
+O nome **ito** continua sendo o elemento principal. O fio complementa o logotipo, mas não deve competir com as letras.
+
+---
+
+## 4. Versões do logotipo
+
+### 4.1 Versão principal
+
+- Letras em `#1F1F1F`
+- Pingo, fio e círculo vazado em `#E53935`
+- Fundo preferencial em `#F7F4EF`
+
+### 4.2 Versão negativa
+
+Para fundos escuros:
+
+- Letras brancas ou em `#F7F4EF`
+- Pingo, fio e círculo vazado em `#E53935`
+- Fundo em `#1F1F1F`
+
+### 4.3 Versão monocromática
+
+Quando o uso de cor não for possível, o logotipo pode ser aplicado integralmente em:
+
+- preto;
+- branco;
+- escala de cinza.
+
+Nesta versão, o pingo, o fio e o círculo vazado usam a mesma cor das letras.
+
+### 4.4 Versão reduzida
+
+Em tamanhos muito pequenos, o fio pode perder legibilidade. Para aplicações reduzidas, utilizar:
+
+- o símbolo simplificado;
+- o nome `ito` sem o fio;
+- ou apenas o sistema ponto–fio–círculo.
+
+A escolha deve priorizar a clareza.
+
+---
+
+## 5. Símbolo
+
+O símbolo independente é composto por:
+
+- um ponto preenchido;
+- uma linha de conexão;
+- um círculo vazado.
+
+Ele pode ser usado em:
+
+- ícone do aplicativo;
+- avatar;
+- selo;
+- favicon;
+- marcadores;
+- padrões gráficos;
+- elementos de navegação;
+- animações.
+
+O símbolo não deve ser confundido com o logotipo completo. Ele representa o sistema de conexão da marca.
+
+---
+
+## 6. Paleta de cores
+
+### Vermelho principal
+
+**Hex:** `#E53935`
+
+Uso:
+
+- pingo do **i**;
+- fio;
+- círculo vazado;
+- botões principais;
+- destaques;
+- chamadas;
+- indicadores de progresso;
+- elementos de recompensa.
+
+O vermelho deve ser usado com intenção e moderação. Ele funciona como ponto de energia dentro de uma composição predominantemente neutra.
+
+### Preto
+
+**Hex:** `#1F1F1F`
+
+Uso:
+
+- logotipo;
+- títulos;
+- textos de alta prioridade;
+- fundos escuros;
+- ícones principais.
+
+### Off-white
+
+**Hex:** `#F7F4EF`
+
+Uso:
+
+- fundo principal;
+- cartões;
+- superfícies;
+- materiais impressos;
+- áreas de respiro.
+
+### Bege claro
+
+**Hex:** `#E8DAD6`
+
+Uso:
+
+- fundos secundários;
+- blocos informativos;
+- elementos decorativos;
+- cartões e divisores suaves.
+
+### Cinza quente
+
+**Hex:** `#6B6763`
+
+Uso:
+
+- textos secundários;
+- legendas;
+- ícones auxiliares;
+- linhas;
+- estados desabilitados;
+- informações de menor hierarquia.
+
+### Proporção recomendada
+
+- 55% a 70%: off-white
+- 15% a 25%: preto
+- 5% a 15%: bege e cinza
+- 5% a 10%: vermelho
+
+O vermelho não deve dominar toda a composição.
+
+---
+
+## 7. Tipografia
+
+### Família principal
+
+**Manrope**
+
+A Manrope foi escolhida por combinar:
+
+- clareza;
+- modernidade;
+- leveza;
+- boa leitura em interfaces;
+- personalidade sem excesso.
+
+### Pesos recomendados
+
+- **Bold:** títulos e mensagens principais
+- **Medium:** subtítulos, botões e navegação
+- **Regular:** textos corridos e descrições
+
+### Hierarquia sugerida
+
+#### Títulos
+
+- Manrope Bold
+- frases curtas;
+- alto contraste;
+- espaçamento compacto.
+
+#### Subtítulos
+
+- Manrope Medium
+- linguagem objetiva;
+- largura moderada.
+
+#### Texto corrido
+
+- Manrope Regular
+- bom espaçamento entre linhas;
+- blocos curtos;
+- evitar parágrafos muito densos.
+
+#### Legendas e metadados
+
+- Manrope Regular ou Medium
+- cor `#6B6763`
+
+### Uso no logotipo
+
+O logotipo é uma composição própria e deve ser tratado como desenho. Não deve ser recriado apenas digitando “ito” com a fonte Manrope.
+
+---
+
+## 8. Sistema gráfico
+
+A identidade utiliza dois tipos de trajetória.
+
+### 8.1 Curva orgânica
+
+É a linguagem principal do logotipo.
+
+Características:
+
+- suave;
+- humana;
+- contínua;
+- elegante;
+- associada à jornada do cliente.
+
+### 8.2 Trajetória geométrica
+
+É uma linguagem secundária para o restante do sistema visual.
+
+Características:
+
+- segmentos horizontais e verticais;
+- cantos arredondados;
+- aparência organizada;
+- associação com tecnologia, fluxo e sistema.
+
+Pode ser usada em:
+
+- interfaces;
+- apresentações;
+- mapas de jornada;
+- infográficos;
+- padrões;
+- divisores;
+- fundos;
+- animações;
+- conexões entre cartões;
+- indicadores de etapas.
+
+As trajetórias geométricas não devem substituir a curva orgânica no logotipo principal.
+
+---
+
+## 9. Padrões gráficos
+
+Os padrões podem combinar:
+
+- linhas orgânicas;
+- trajetórias geométricas;
+- pontos preenchidos;
+- círculos vazados;
+- pequenas interseções;
+- diferentes escalas e espessuras.
+
+### Regras
+
+- manter bastante espaço negativo;
+- não criar excesso de linhas;
+- evitar composições caóticas;
+- usar o vermelho como destaque;
+- combinar linhas vermelhas, pretas, bege e cinza;
+- não posicionar padrões atrás de textos longos;
+- não deformar o símbolo original.
+
+---
+
+## 10. Iconografia
+
+Os ícones devem ser:
+
+- lineares;
+- simples;
+- arredondados;
+- consistentes em espessura;
+- fáceis de reconhecer;
+- sem detalhes desnecessários.
+
+Categorias principais:
+
+- Início
+- Extrato
+- Lojas
+- Recompensas
+- Carteira
+- Perfil
+- Ajuda
+- Configurações
+
+O vermelho pode destacar estados ativos, recompensas ou ações prioritárias. Ícones neutros devem usar preto ou cinza quente.
+
+---
+
+## 11. Aplicações digitais
+
+### Interface
+
+A interface deve priorizar:
+
+- fundo off-white;
+- cartões claros;
+- títulos pretos;
+- textos secundários em cinza quente;
+- vermelho em ações principais;
+- cantos suavemente arredondados;
+- sombras discretas;
+- bastante espaço entre elementos.
+
+### Botões
+
+#### Botão principal
+
+- fundo `#E53935`;
+- texto branco;
+- cantos arredondados;
+- alto contraste.
+
+#### Botão secundário
+
+- fundo transparente ou off-white;
+- borda preta ou cinza;
+- texto preto.
+
+### Uso do fio na interface
+
+O fio pode aparecer em:
+
+- onboarding;
+- barras de progresso;
+- jornadas;
+- telas vazias;
+- transições;
+- cabeçalhos;
+- estados de sucesso;
+- conexão entre recompensas e estabelecimentos.
+
+O fio não deve comprometer a leitura ou parecer apenas decoração.
+
+---
+
+## 12. Aplicações físicas
+
+A identidade pode ser aplicada em:
+
+- cartões de fidelidade;
+- displays com QR Code;
+- materiais de ponto de venda;
+- cartões de visita;
+- papelaria;
+- embalagens;
+- sacolas;
+- cadernos;
+- garrafas;
+- adesivos;
+- uniformes.
+
+Nos materiais físicos, priorizar:
+
+- fundos off-white;
+- impressão preta;
+- detalhes vermelhos;
+- texturas discretas;
+- uso generoso de áreas vazias.
+
+---
+
+## 13. Fotografia
+
+A direção fotográfica deve mostrar relações reais entre pessoas, negócios e tecnologia.
+
+### Temas
+
+- clientes usando o celular;
+- pagamentos;
+- atendimento;
+- pequenos estabelecimentos;
+- comerciantes;
+- recompensas;
+- momentos cotidianos de compra;
+- interações humanas.
+
+### Estilo
+
+- luz natural ou quente;
+- ambientes reais;
+- enquadramentos próximos;
+- pouca artificialidade;
+- cores neutras;
+- sensação de confiança e proximidade.
+
+Evitar imagens excessivamente corporativas, frias ou genéricas.
+
+---
+
+## 14. Tom visual
+
+A marca deve parecer:
+
+- simples;
+- humana;
+- confiável;
+- contemporânea;
+- acessível;
+- organizada;
+- inteligente;
+- acolhedora.
+
+A marca não deve parecer:
+
+- infantil;
+- excessivamente promocional;
+- agressiva;
+- burocrática;
+- elitista;
+- relacionada a especulação financeira;
+- visualmente parecida com uma corretora de criptoativos.
+
+---
+
+## 15. Área de proteção
+
+A área mínima de proteção ao redor do logotipo deve ser equivalente ao diâmetro do pingo do **i**.
+
+Nenhum texto, ícone, borda ou outro elemento deve invadir essa área.
+
+---
+
+## 16. Tamanho mínimo
+
+Antes da implementação final, o logotipo deve ser testado em diferentes escalas.
+
+Recomendações iniciais:
+
+- **Digital, versão completa:** mínimo de 120 px de largura
+- **Impresso, versão completa:** mínimo de 30 mm de largura
+- **Abaixo desses tamanhos:** utilizar a versão reduzida ou o símbolo
+
+O círculo vazado e o fio devem permanecer reconhecíveis.
+
+---
+
+## 17. Usos incorretos
+
+Não:
+
+- alterar as cores oficiais;
+- mudar o tamanho relativo do pingo e do círculo vazado;
+- preencher o círculo dentro do **o**;
+- fazer o fio terminar no centro do círculo;
+- posicionar o fio por cima das letras;
+- usar cantos rígidos no fio orgânico do logotipo;
+- deformar as letras;
+- modificar o espaçamento entre as letras sem critério;
+- aplicar sombras fortes;
+- adicionar contornos às letras;
+- inclinar o logotipo;
+- usar fundos com pouco contraste;
+- acrescentar símbolos desnecessários;
+- recriar o logotipo usando apenas uma fonte.
+
+---
+
+## 18. Resumo das regras essenciais
+
+1. O logotipo é escrito em minúsculas: **ito**.
+2. O pingo do **i** é vermelho.
+3. O círculo vazado dentro do **o** possui o mesmo diâmetro externo do pingo.
+4. O fio parte da lateral direita do pingo.
+5. O fio passa integralmente por trás das letras.
+6. O fio segue uma trajetória orgânica.
+7. O fio termina na borda do círculo vazado.
+8. O vermelho principal é `#E53935`.
+9. A tipografia institucional é Manrope.
+10. Curvas geométricas podem ser usadas como linguagem secundária.
+11. O sistema visual deve permanecer simples e com bastante espaço negativo.
+
+---
+
+## 19. Assinatura da marca
+
+### Assinatura principal
+
+> **Recompensas que conectam.**
+
+### Frases complementares
+
+> Conexões que geram valor.
+
+> Conectamos compras ao que importa.
+
+> Mais conexão, mais valor, mais para você.
+
+> Do ponto de origem à recompensa.
+
+---
+
+## 20. Essência
+
+> **ITO transforma cada compra em uma conexão e cada conexão em valor.**

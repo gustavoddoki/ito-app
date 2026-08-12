@@ -1,0 +1,1092 @@
+# ITO — Especificação do Aplicativo
+
+## 1. Visão geral
+
+O aplicativo **ITO** é a interface principal entre consumidores, estabelecimentos e recompensas.
+
+Seu objetivo é permitir que o usuário:
+
+- acompanhe seus pontos;
+- descubra lojas participantes;
+- registre compras;
+- receba e resgate recompensas;
+- consulte seu histórico;
+- gerencie sua conta;
+- entenda claramente quanto falta para alcançar o próximo benefício.
+
+O aplicativo deve transmitir a sensação de uma plataforma de fidelidade simples, útil e confiável. A experiência não deve parecer financeira, especulativa ou relacionada a criptoativos.
+
+### Proposta central
+
+> **Transformar cada compra em uma conexão e cada conexão em valor.**
+
+---
+
+## 2. Princípios do produto
+
+### 2.1 Simplicidade
+
+As ações principais devem ser compreendidas sem tutorial longo.
+
+O usuário precisa saber rapidamente:
+
+- quantos pontos possui;
+- onde pode ganhar pontos;
+- quais recompensas estão disponíveis;
+- como registrar uma compra;
+- como resgatar um benefício.
+
+### 2.2 Clareza
+
+Cada tela deve ter uma ação principal evidente.
+
+Evitar:
+
+- excesso de indicadores;
+- termos técnicos;
+- menus profundos;
+- informações duplicadas;
+- gamificação infantil;
+- mensagens vagas sobre pontos e validade.
+
+### 2.3 Confiança
+
+Toda movimentação deve informar:
+
+- estabelecimento;
+- data;
+- valor da compra, quando disponível;
+- quantidade de pontos;
+- status;
+- prazo de processamento;
+- motivo de eventuais ajustes ou cancelamentos.
+
+### 2.4 Progresso visível
+
+O usuário deve perceber continuamente a evolução até a próxima recompensa.
+
+Exemplos:
+
+- “Faltam 140 pontos para um café grátis.”
+- “Você já completou 80% desta recompensa.”
+- “Mais uma compra e o benefício será desbloqueado.”
+
+### 2.5 Utilidade antes da gamificação
+
+A gamificação deve ajudar a compreensão e estimular recorrência, mas não pode tornar o aplicativo confuso.
+
+Priorizar:
+
+- progresso;
+- metas;
+- benefícios;
+- frequência;
+- descoberta de lojas.
+
+Evitar:
+
+- rankings públicos;
+- excesso de medalhas;
+- animações invasivas;
+- moedas virtuais sem explicação;
+- mecânicas que pareçam aposta.
+
+---
+
+## 3. Público principal
+
+### Consumidor
+
+Pessoa que compra em estabelecimentos participantes e deseja:
+
+- acumular pontos;
+- receber recompensas;
+- descobrir benefícios;
+- acompanhar sua relação com as lojas.
+
+### Estabelecimento
+
+Empresa participante que utiliza a plataforma para:
+
+- conceder pontos;
+- validar compras;
+- criar recompensas;
+- consultar clientes;
+- acompanhar campanhas.
+
+A interface do estabelecimento deve ser preferencialmente um **painel web responsivo** ou um modo separado, evitando misturar operações administrativas com a experiência do consumidor.
+
+---
+
+## 4. Estrutura de navegação
+
+O aplicativo deve usar uma barra inferior com cinco áreas.
+
+1. **Início**
+2. **Atividade**
+3. **Lojas**
+4. **Recompensas**
+5. **Conta**
+
+A ação de registrar compra deve receber destaque por meio de um botão central ou de uma ação principal na tela inicial.
+
+### Navegação recomendada
+
+```text
+Início
+├── Saldo de pontos
+├── Próxima recompensa
+├── Registrar compra
+├── Lojas recentes
+├── Recompensas em destaque
+└── Atividade recente
+
+Atividade
+├── Todos
+├── Pontos recebidos
+├── Resgates
+├── Pendentes
+└── Ajustes
+
+Lojas
+├── Próximas
+├── Favoritas
+├── Categorias
+├── Busca
+└── Página da loja
+
+Recompensas
+├── Disponíveis
+├── Quase desbloqueadas
+├── Resgatadas
+├── Expirando
+└── Detalhes da recompensa
+
+Conta
+├── Perfil
+├── Carteira digital
+├── Notificações
+├── Segurança
+├── Ajuda
+├── Termos
+└── Sair
+```
+
+---
+
+## 5. Tela de abertura
+
+### Objetivo
+
+Apresentar a marca durante o carregamento inicial.
+
+### Elementos
+
+- logotipo ITO;
+- fundo off-white;
+- animação curta do fio saindo do pingo do **i** e chegando ao círculo do **o**;
+- duração máxima de 1,5 segundo.
+
+A animação deve ser suave e não deve atrasar o acesso ao aplicativo.
+
+---
+
+## 6. Onboarding
+
+O onboarding deve ter no máximo três telas.
+
+### Tela 1 — Compras que geram valor
+
+> Ganhe pontos ao comprar em estabelecimentos participantes.
+
+### Tela 2 — Acompanhe sua jornada
+
+> Veja seu saldo, seu progresso e quanto falta para a próxima recompensa.
+
+### Tela 3 — Resgate com facilidade
+
+> Use seus benefícios diretamente nas lojas participantes.
+
+### Ações
+
+- Criar conta
+- Entrar
+- Continuar com Google
+- Continuar com Apple
+
+O usuário deve poder pular apresentações adicionais depois do primeiro acesso.
+
+---
+
+## 7. Cadastro e autenticação
+
+### Dados mínimos
+
+- nome;
+- telefone;
+- e-mail;
+- data de nascimento opcional;
+- senha ou autenticação social;
+- aceite dos termos e da política de privacidade.
+
+O CPF deve ser solicitado apenas quando necessário para validação fiscal, prevenção a fraude ou integração com notas fiscais.
+
+### Verificação
+
+- código por SMS ou e-mail;
+- opção de biometria após o primeiro acesso;
+- recuperação de conta simples.
+
+### Princípio
+
+Não pedir informações antes de explicar por que são necessárias.
+
+---
+
+## 8. Tela inicial
+
+A tela inicial deve responder imediatamente a três perguntas:
+
+1. Quantos pontos eu tenho?
+2. O que posso ganhar?
+3. O que devo fazer agora?
+
+### 8.1 Cabeçalho
+
+- saudação: “Olá, Júlia”
+- avatar ou iniciais;
+- ícone de notificações;
+- localização atual opcional.
+
+### 8.2 Saldo principal
+
+Exibir o saldo em destaque.
+
+```text
+Seu saldo
+2.560 pontos
+```
+
+Abaixo do saldo:
+
+- equivalência em benefícios, quando aplicável;
+- data da última atualização;
+- botão “Ver atividade”.
+
+Evitar usar linguagem semelhante a carteira de investimentos.
+
+### 8.3 Próxima recompensa
+
+Card de progresso contendo:
+
+- nome da recompensa;
+- estabelecimento;
+- imagem discreta;
+- pontos necessários;
+- pontos atuais;
+- barra ou fio de progresso;
+- texto objetivo.
+
+Exemplo:
+
+```text
+Faltam 140 pontos
+para um café grátis
+```
+
+### 8.4 Ação principal
+
+Botão:
+
+> **Registrar compra**
+
+Ao tocar, abrir as opções disponíveis:
+
+- escanear QR Code;
+- informar código da compra;
+- usar identificação na loja;
+- enviar comprovante, quando permitido.
+
+### 8.5 Lojas recentes
+
+Lista horizontal com:
+
+- logotipo;
+- nome;
+- categoria;
+- pontos recebidos na última compra;
+- distância, quando relevante.
+
+### 8.6 Recompensas em destaque
+
+Mostrar no máximo três benefícios.
+
+Cada card deve conter:
+
+- benefício;
+- loja;
+- custo em pontos;
+- status;
+- validade;
+- botão de detalhes.
+
+### 8.7 Atividade recente
+
+Exibir as últimas três movimentações com acesso ao histórico completo.
+
+---
+
+## 9. Registro de compra
+
+O fluxo de registro precisa ser curto e seguro.
+
+### Opção principal: QR Code
+
+1. Usuário toca em “Registrar compra”.
+2. Aplicativo abre a câmera.
+3. Usuário escaneia o QR Code da loja, cupom ou nota.
+4. Aplicativo identifica a transação.
+5. Usuário confirma os dados.
+6. Pontos são creditados ou entram em análise.
+7. Aplicativo mostra o comprovante.
+
+### Tela de confirmação
+
+Exibir:
+
+- nome da loja;
+- data;
+- valor;
+- pontos a receber;
+- regra aplicada;
+- prazo de processamento.
+
+### Status possíveis
+
+- Confirmado
+- Pendente
+- Em análise
+- Cancelado
+- Expirado
+- Rejeitado
+
+### Registro manual
+
+Caso não exista QR Code, permitir:
+
+- código numérico;
+- identificação por telefone ou CPF no balcão;
+- leitura de nota fiscal;
+- envio de comprovante.
+
+O método manual deve ter mecanismos contra fraude e duplicidade.
+
+---
+
+## 10. Atividade e extrato
+
+A tela de atividade deve funcionar como um extrato simples.
+
+### Filtros
+
+- Todos
+- Ganhos
+- Resgates
+- Pendentes
+- Ajustes
+- Expirados
+
+### Item de atividade
+
+Cada registro deve exibir:
+
+- ícone do tipo de movimentação;
+- nome da loja;
+- descrição;
+- data;
+- pontos positivos ou negativos;
+- status.
+
+Exemplo:
+
+```text
+Padaria Artesanal
+Compra confirmada
+Hoje, 10:26
++110 pontos
+```
+
+### Detalhes da movimentação
+
+Ao abrir um item:
+
+- identificador da operação;
+- valor da compra;
+- regra de pontuação;
+- pontos;
+- status;
+- validade;
+- suporte relacionado;
+- comprovante, quando disponível.
+
+---
+
+## 11. Lojas
+
+A área de lojas deve facilitar a descoberta de estabelecimentos participantes.
+
+### Modos de visualização
+
+- Lista
+- Mapa
+
+### Filtros
+
+- perto de mim;
+- alimentação;
+- beleza;
+- saúde;
+- mercados;
+- serviços;
+- moda;
+- favoritos;
+- com recompensa disponível;
+- maior pontuação;
+- novidades.
+
+### Card de loja
+
+- logotipo ou fotografia;
+- nome;
+- categoria;
+- distância;
+- regra resumida de pontos;
+- recompensa em destaque;
+- indicador de loja favorita.
+
+### Página da loja
+
+#### Cabeçalho
+
+- nome;
+- logotipo;
+- capa;
+- categoria;
+- endereço;
+- horário;
+- botão de rota;
+- botão de favorito.
+
+#### Informações de fidelidade
+
+- saldo acumulado naquela loja;
+- regra para ganhar pontos;
+- próxima recompensa;
+- recompensas disponíveis;
+- histórico com a loja.
+
+#### Ações
+
+- Registrar compra
+- Ver recompensas
+- Como ganhar pontos
+- Compartilhar loja
+
+---
+
+## 12. Recompensas
+
+A tela de recompensas deve ser organizada por utilidade.
+
+### Seções
+
+- Disponíveis agora
+- Quase desbloqueadas
+- Recomendadas
+- Expirando
+- Já utilizadas
+
+### Card de recompensa
+
+- título;
+- loja;
+- imagem;
+- custo em pontos;
+- progresso;
+- validade;
+- restrições resumidas;
+- botão “Ver recompensa”.
+
+### Detalhes da recompensa
+
+Exibir:
+
+- descrição completa;
+- custo;
+- prazo;
+- estabelecimento;
+- regras;
+- dias e horários válidos;
+- restrições;
+- política de cancelamento;
+- botão de resgate.
+
+### Resgate
+
+1. Usuário toca em “Resgatar”.
+2. Aplicativo mostra um resumo.
+3. Usuário confirma.
+4. Aplicativo gera um QR Code ou código temporário.
+5. Loja valida o benefício.
+6. Pontos são debitados.
+7. Usuário recebe confirmação.
+
+### Segurança
+
+O código de resgate deve:
+
+- ter validade curta;
+- ser de uso único;
+- atualizar dinamicamente, quando necessário;
+- não permitir captura reutilizável.
+
+---
+
+## 13. Carteira digital
+
+A carteira digital é uma área de organização de benefícios, não uma carteira financeira.
+
+### Conteúdo
+
+- recompensas ativas;
+- cupons;
+- códigos de resgate;
+- cartões de fidelidade;
+- benefícios expirando;
+- histórico de utilização.
+
+### Linguagem
+
+Usar termos como:
+
+- benefícios;
+- recompensas;
+- cupons;
+- pontos;
+- cartões.
+
+Evitar termos como:
+
+- ativos;
+- saldo financeiro;
+- rendimento;
+- token;
+- transferência on-chain;
+- investimento.
+
+---
+
+## 14. Conta e perfil
+
+### Informações pessoais
+
+- nome;
+- telefone;
+- e-mail;
+- data de nascimento;
+- foto;
+- CPF, quando necessário.
+
+### Preferências
+
+- categorias favoritas;
+- localização;
+- comunicações;
+- promoções;
+- lembretes;
+- acessibilidade.
+
+### Segurança
+
+- biometria;
+- alterar senha;
+- dispositivos conectados;
+- encerrar sessões;
+- autenticação em duas etapas.
+
+### Privacidade
+
+- dados coletados;
+- consentimentos;
+- exportar dados;
+- excluir conta;
+- política de privacidade.
+
+---
+
+## 15. Notificações
+
+As notificações devem gerar utilidade, não ruído.
+
+### Tipos
+
+- pontos recebidos;
+- recompensa desbloqueada;
+- recompensa expirando;
+- compra pendente;
+- resgate confirmado;
+- loja favorita com novidade;
+- campanha relevante;
+- alerta de segurança.
+
+### Exemplos
+
+> Você ganhou 110 pontos na Padaria Artesanal.
+
+> Seu café grátis foi desbloqueado.
+
+> Sua recompensa expira em 3 dias.
+
+### Controle
+
+O usuário deve escolher quais notificações deseja receber.
+
+---
+
+## 16. Busca
+
+A busca global deve encontrar:
+
+- lojas;
+- categorias;
+- recompensas;
+- bairros;
+- produtos ou serviços associados;
+- campanhas.
+
+### Estados
+
+- sugestões recentes;
+- buscas populares;
+- resultados por categoria;
+- nenhum resultado;
+- correção de digitação.
+
+---
+
+## 17. Estados vazios
+
+Nenhuma tela deve parecer quebrada quando ainda não houver dados.
+
+### Sem atividade
+
+> Sua jornada começa na primeira compra.
+
+Botão:
+
+> Encontrar lojas
+
+### Sem recompensas
+
+> Continue acumulando pontos para desbloquear novos benefícios.
+
+### Sem lojas próximas
+
+> Ainda não encontramos lojas participantes nesta região.
+
+### Sem conexão
+
+> Não foi possível atualizar seus dados. Verifique sua conexão e tente novamente.
+
+---
+
+## 18. Mensagens de erro
+
+As mensagens devem explicar:
+
+1. o que aconteceu;
+2. se o usuário perdeu alguma informação;
+3. como resolver.
+
+Evitar códigos técnicos.
+
+### Exemplo ruim
+
+```text
+Erro 503.
+```
+
+### Exemplo correto
+
+```text
+Não foi possível registrar a compra agora.
+Seus dados foram salvos. Tente novamente em alguns minutos.
+```
+
+---
+
+## 19. Linguagem visual
+
+### Paleta principal
+
+- Vermelho: `#E53935`
+- Preto: `#1F1F1F`
+- Off-white: `#F7F4EF`
+- Bege claro: `#E8DAD6`
+- Cinza quente: `#6B6763`
+
+### Uso das cores
+
+- off-white como fundo principal;
+- preto para textos e hierarquia;
+- vermelho para ações, progresso e recompensa;
+- bege para superfícies secundárias;
+- cinza para informações auxiliares.
+
+O vermelho não deve dominar a interface.
+
+### Tipografia
+
+**Manrope**
+
+Pesos:
+
+- Bold para títulos;
+- Medium para botões e subtítulos;
+- Regular para textos corridos.
+
+### Bordas
+
+- cantos arredondados entre 12 e 20 px;
+- campos menores entre 8 e 12 px;
+- botões principais arredondados, sem aparência de cápsula excessiva.
+
+### Sombras
+
+- discretas;
+- suaves;
+- usadas apenas para separar cartões e superfícies.
+
+---
+
+## 20. Uso do fio no aplicativo
+
+O fio é o principal elemento gráfico da marca.
+
+### Curva orgânica
+
+Usar em:
+
+- abertura;
+- onboarding;
+- progresso;
+- recompensas;
+- momentos institucionais;
+- telas de sucesso.
+
+### Trajetória geométrica
+
+Usar em:
+
+- fluxos;
+- etapas;
+- mapas de jornada;
+- conexão entre módulos;
+- padrões de fundo;
+- gráficos;
+- componentes de interface.
+
+### Regras
+
+- o fio nunca deve prejudicar a leitura;
+- evitar usar em todos os cartões;
+- manter traço fino;
+- usar pontos preenchidos para origem;
+- usar círculos vazados para destino;
+- preservar espaço negativo;
+- não criar padrões caóticos.
+
+---
+
+## 21. Componentes principais
+
+### Botão primário
+
+- fundo vermelho;
+- texto branco;
+- altura confortável;
+- ação principal por tela.
+
+### Botão secundário
+
+- fundo transparente ou off-white;
+- texto preto;
+- borda cinza suave.
+
+### Cards
+
+- fundo branco ou off-white;
+- bordas arredondadas;
+- pouca sombra;
+- informação objetiva;
+- uma ação principal.
+
+### Barra de progresso
+
+Pode assumir a linguagem do fio:
+
+- ponto inicial;
+- trajeto;
+- círculo de destino;
+- percentual ou pontos restantes.
+
+### Chips
+
+Usar para:
+
+- filtros;
+- categorias;
+- status.
+
+### Modais
+
+Usar apenas para:
+
+- confirmação de resgate;
+- ações irreversíveis;
+- permissões relevantes;
+- informações curtas.
+
+---
+
+## 22. Microinterações
+
+As animações devem reforçar ações concluídas.
+
+### Exemplos
+
+- fio avançando ao receber pontos;
+- círculo de recompensa sendo completado;
+- pequena expansão do pingo ao confirmar compra;
+- transição suave ao desbloquear benefício;
+- feedback tátil em resgates.
+
+### Duração
+
+- respostas rápidas: 100 a 200 ms;
+- transições: 200 a 350 ms;
+- celebrações: até 800 ms.
+
+Evitar animações longas ou repetitivas.
+
+---
+
+## 23. Acessibilidade
+
+O aplicativo deve seguir boas práticas de acessibilidade.
+
+### Requisitos
+
+- contraste adequado;
+- textos redimensionáveis;
+- áreas de toque com no mínimo 44 × 44 px;
+- suporte a leitor de tela;
+- rótulos em ícones;
+- navegação sem depender somente de cor;
+- textos simples;
+- estados de foco;
+- feedback visual e textual.
+
+O vermelho nunca deve ser o único indicador de erro ou status.
+
+---
+
+## 24. Privacidade e dados
+
+O aplicativo deve coletar apenas dados necessários.
+
+### Princípios
+
+- consentimento claro;
+- finalidade explicada;
+- acesso controlado;
+- exclusão de conta;
+- exportação de dados;
+- histórico de consentimentos;
+- comunicação transparente sobre parceiros.
+
+### Dados de compra
+
+Quando o valor da compra for utilizado:
+
+- informar ao usuário;
+- explicar a finalidade;
+- limitar o uso ao programa de fidelidade;
+- permitir consulta do histórico.
+
+---
+
+## 25. Prevenção a fraude
+
+O sistema deve prever:
+
+- QR Codes de uso único;
+- detecção de registros duplicados;
+- limites por usuário e por loja;
+- validação de geolocalização opcional;
+- análise de comportamento;
+- bloqueio temporário;
+- revisão manual;
+- trilha de auditoria;
+- expiração de códigos.
+
+A prevenção não deve criar atrito desnecessário para usuários legítimos.
+
+---
+
+## 26. Experiência do estabelecimento
+
+O estabelecimento deve possuir um painel separado.
+
+### Funções principais
+
+- visão geral;
+- clientes;
+- transações;
+- regras de pontos;
+- recompensas;
+- campanhas;
+- validação de resgates;
+- relatórios;
+- configurações;
+- equipe e permissões.
+
+### Operação rápida no balcão
+
+O atendente deve conseguir:
+
+- identificar o cliente;
+- conceder pontos;
+- validar resgate;
+- consultar status;
+- corrigir uma operação autorizada.
+
+O fluxo ideal deve levar poucos segundos.
+
+---
+
+## 27. Métricas do produto
+
+### Ativação
+
+- cadastro concluído;
+- primeira loja seguida;
+- primeira compra registrada;
+- primeira recompensa visualizada.
+
+### Engajamento
+
+- usuários ativos;
+- frequência de compra;
+- lojas visitadas;
+- notificações abertas;
+- recompensas acompanhadas.
+
+### Fidelidade
+
+- recorrência;
+- retenção;
+- avanço até a recompensa;
+- tempo entre compras;
+- retorno após resgate.
+
+### Resgate
+
+- recompensas desbloqueadas;
+- taxa de resgate;
+- abandono;
+- validade expirada;
+- uso por estabelecimento.
+
+---
+
+## 28. Escopo do MVP
+
+### Essencial
+
+- cadastro e login;
+- tela inicial;
+- saldo de pontos;
+- registro de compra por QR Code;
+- histórico;
+- lista de lojas;
+- página da loja;
+- catálogo de recompensas;
+- resgate;
+- QR Code de validação;
+- perfil;
+- notificações básicas;
+- painel do estabelecimento.
+
+### Pode esperar
+
+- mapa avançado;
+- recomendações por inteligência artificial;
+- desafios;
+- indicação entre usuários;
+- transferência de pontos;
+- níveis;
+- campanhas complexas;
+- integração com múltiplos meios de pagamento;
+- marketplace amplo;
+- carteira compartilhada.
+
+---
+
+## 29. Evoluções futuras
+
+- recomendações personalizadas;
+- campanhas por comportamento;
+- recompensas entre múltiplas lojas;
+- programas coletivos;
+- benefícios por localização;
+- indicação de amigos;
+- missões leves;
+- assinaturas;
+- cashback híbrido;
+- integração com carteiras digitais;
+- transferência de pontos com regras;
+- economia interoperável de recompensas.
+
+Essas funcionalidades devem ser adicionadas apenas quando houver valor claro para usuários e estabelecimentos.
+
+---
+
+## 30. Resumo da experiência
+
+O aplicativo ITO deve permitir que o usuário:
+
+1. entre rapidamente;
+2. veja seu saldo;
+3. entenda sua próxima recompensa;
+4. registre uma compra;
+5. acompanhe os pontos;
+6. descubra lojas;
+7. resgate um benefício;
+8. volte a comprar.
+
+A experiência deve ser:
+
+- simples;
+- confiável;
+- humana;
+- visualmente leve;
+- rápida no ponto de venda;
+- clara sobre regras e validade;
+- consistente com a identidade da marca.
+
+---
+
+## 31. Essência do aplicativo
+
+> **O ITO mostra de forma simples como cada compra aproxima o usuário de uma nova recompensa.**

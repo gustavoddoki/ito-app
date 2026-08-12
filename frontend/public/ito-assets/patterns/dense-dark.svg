@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><rect width="1200" height="1200" fill="#1F1F1F"/><path d="M70 100H240Q270 100 270 130V260H430" fill="none" stroke="#E53935" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M430 260H530Q560 260 560 290V430Q560 460 590 460H760" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760 460V650Q760 680 790 680H1060" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 390H310Q340 390 340 420V600H520" fill="none" stroke="#6B6763" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M520 600H680Q710 600 710 630V810H920" fill="none" stroke="#E53935" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 810H1080" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 850H260Q290 850 290 820V700H420" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420 700V940Q420 970 450 970H650" fill="none" stroke="#6B6763" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 970H860Q890 970 890 940V900H1080" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870 110V280Q870 310 900 310H1090" fill="none" stroke="#E53935" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620 90V210Q620 240 650 240H760" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1050 360V520" fill="none" stroke="#6B6763" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="100" r="16" fill="#E53935" fill-opacity="0.72"/>
+<circle cx="430" cy="260" r="16" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="760" cy="460" r="13" fill="#E53935" fill-opacity="0.72"/>
+<circle cx="1060" cy="680" r="16" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="130" cy="390" r="10" fill="#6B6763" fill-opacity="0.72"/>
+<circle cx="520" cy="600" r="13" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="920" cy="810" r="14" fill="#E53935" fill-opacity="0.72"/>
+<circle cx="260" cy="850" r="11" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="420" cy="700" r="10" fill="#FFFFFF" fill-opacity="0.72"/>
+<circle cx="650" cy="970" r="14" fill="#E53935" fill-opacity="0.72"/>
+<circle cx="890" cy="900" r="13" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="870" cy="110" r="15" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="1090" cy="310" r="12" fill="#E53935" fill-opacity="0.72"/>
+<circle cx="620" cy="90" r="10" fill="#FFFFFF" fill-opacity="0.72"/>
+<circle cx="760" cy="240" r="13" fill="#1F1F1F" stroke="#E53935" stroke-width="5" fill-opacity="0.72"/>
+<circle cx="1050" cy="520" r="15" fill="#E53935" fill-opacity="0.72"/></svg>

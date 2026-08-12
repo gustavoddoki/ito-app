@@ -1,0 +1,10 @@
+{
+  "date": "2026-07-14",
+  "design_system": "frontend/DESIGN.md",
+  "framework": "Next.js 15 App Router",
+  "font_stack": "Manrope 400–800",
+  "palette": "ITO geometric brand palette",
+  "motion": "motion-cut; CSS interaction feedback only",
+  "spacing": "4px base, 8px primary rhythm",
+  "scope": "consumer app"
+}

@@ -1,0 +1,84 @@
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+/* Hallmark · genre: playful · tone: utilitarian-soft · macrostructure: Workbench · theme: ITO geometric · design-system: DESIGN.md · designed-as-app · contrast: pass (46–50) · mobile: pass (36, 59, 61–69) */
+:root {
+  --color-paper: #f7f4ef;
+  --color-paper-2: #fffdf9;
+  --color-paper-3: #f0ebe4;
+  --color-ink: #1f1f1f;
+  --color-ink-2: #45413e;
+  --color-muted: #6b6763;
+  --color-rule: #e5dfd8;
+  --color-rule-strong: #d6cec6;
+  --color-accent: #e53935;
+  --color-accent-fill: #c92e2a;
+  --color-accent-hover: #b42825;
+  --color-accent-text: #a52724;
+  --color-accent-ink: #fffdf9;
+  --color-accent-soft: #f8e3de;
+  --color-blush: #e8dad6;
+  --color-success: #2e7d5b;
+  --color-success-soft: #e4f0e7;
+  --color-warning: #8b5d12;
+  --color-warning-soft: #f5ead5;
+  --color-stage: #e9e4dc;
+  --color-overlay: rgba(31, 31, 31, 0.66);
+  --color-camera: #171615;
+  --color-camera-ink: #fffdf9;
+  --color-aurora: #a95a46;
+  --color-aurora-soft: #f0dfd9;
+  --color-mori: #304d43;
+  --color-mori-soft: #dfe8e2;
+  --color-vital: #82723e;
+  --color-vital-soft: #ebe7d7;
+  --color-focus: #a52724;
+
+  --font-display: Manrope, "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: Manrope, "Avenir Next", "Segoe UI", sans-serif;
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 2.5rem;
+  --space-3xl: 4rem;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.953rem;
+  --text-display: clamp(2rem, 8vw, 2.75rem);
+
+  --radius-sm: 0.5rem;
+  --radius-input: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.75rem;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 300ms;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  --ito-red: var(--color-accent);
+  --ito-red-dark: var(--color-accent-hover);
+  --ito-ink: var(--color-ink);
+  --ito-canvas: var(--color-paper);
+  --ito-surface: var(--color-paper-2);
+  --ito-beige: var(--color-blush);
+  --ito-muted: var(--color-muted);
+  --ito-line: var(--color-rule);
+  --ito-success: var(--color-success);
+}
