@@ -458,6 +458,7 @@ def test_worker_can_reconcile_onchain_token_balance():
 
 def test_admin_can_fetch_helius_enhanced_transactions(monkeypatch):
     client = fresh_client()
+    monkeypatch.setattr(get_settings(), "helius_rpc_url", "https://rpc.example.test")
     captured = {}
 
     def fake_urlopen(request, timeout):
@@ -486,7 +487,7 @@ def test_admin_can_fetch_helius_enhanced_transactions(monkeypatch):
     assert captured["body"]["params"][1]["limit"] == 5
 
 
-def test_solana_worker_keeps_onchain_balance_as_final_source():
+def test_solana_worker_keeps_onchain_balance_as_final_source(monkeypatch):
     client = fresh_client()
     seed = client.post("/dev/seed")
     assert seed.status_code == 200
@@ -512,12 +513,10 @@ def test_solana_worker_keeps_onchain_balance_as_final_source():
             return {"tokenBalance": "77" if payload["tokenAccountAddress"] == token_account else "60"}
 
     worker = ReconciliationWorker(bridge=FakeBridge())
-    previous_mode = worker.settings.blockchain_mode
-    worker.settings.blockchain_mode = "solana"
-    try:
-        result = worker.run_once()
-    finally:
-        worker.settings.blockchain_mode = previous_mode
+    monkeypatch.setattr(worker.settings, "blockchain_mode", "solana")
+    monkeypatch.setattr(worker.settings, "helius_rpc_url", "https://rpc.example.test")
+    monkeypatch.setattr(worker.settings, "solana_fee_payer_keypair", "fake-bridge-test-payer")
+    result = worker.run_once()
     assert result["balances_reconciled"] >= 1
     assert result["onchain_balances_checked"] >= 1
 
