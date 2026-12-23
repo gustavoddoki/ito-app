@@ -6,7 +6,8 @@
   "scripts": {
     "create-wallet": "tsx create-solana-wallet.ts",
     "airdrop-devnet": "tsx airdrop-devnet.ts",
-    "test-devnet-mint": "tsx test-devnet-mint.ts"
+    "test-devnet-mint": "tsx test-devnet-mint.ts",
+    "demo:devnet": "tsx devnet-benefits.ts"
   },
   "dependencies": {
     "@solana/spl-token": "^0.4.14",

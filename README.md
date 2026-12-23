@@ -1,6 +1,10 @@
 # ITO
 
+[![CI](https://github.com/gustavoddoki/ito-app/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavoddoki/ito-app/actions/workflows/ci.yml)
+
 MVP full-stack de fidelidade multiempresa. O backend usa PostgreSQL como fonte de verdade financeira e Solana Token-2022 como camada assíncrona de liquidação e auditoria; o frontend Next.js oferece as experiências B2C, B2B e administrativa.
+
+A rota `/wallet` demonstra a experiência do consumidor com dados locais. Ela permite consultar benefícios por loja, simular cashback e resgate e conferir o extrato da sessão. A integração Solana fica no backend e tem um roteiro separado para demonstração na Devnet.
 
 ## Arquitetura financeira
 
@@ -98,8 +102,18 @@ Em staging/produção, a aplicação rejeita segredos default. Chaves reais deve
 
 ## Verificação
 
+Para demonstrar o ciclo de benefícios em Token-2022 na Devnet, use Node.js 22 atualizado e um keypair de teste com saldo de SOL da Devnet. O [faucet oficial](https://faucet.solana.com/) fornece SOL de teste.
+
+```bash
+npm --prefix tools ci
+npm --prefix tools run demo:devnet -- /caminho/para/keypair-devnet.json
+```
+
+O roteiro cria um mint com precisão de zero casas decimais. Cada unidade equivale a um centavo de desconto. O cenário emite 750 unidades, queima 250 no resgate e verifica o saldo e a oferta final de 500 unidades diretamente na rede. A saída contém o endereço do mint e links das transações no Solana Explorer. A demonstração roda pelo terminal e a carteira web continua usando sua sessão de exemplo.
+
 ```bash
 cd backend
+python -m pip install -r requirements-dev.txt
 python -m pytest -q tests_ledger_architecture.py
 python -m pytest -q tests_transactional_mvp.py
 python -m pytest -q tests_smoke.py

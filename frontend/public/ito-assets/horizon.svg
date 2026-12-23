@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4bafa"/><stop offset=".7" stop-color="#ffdbcc"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="#e4dfff"/><stop offset=".38" stop-color="#e4dfff" stop-opacity="0"/></linearGradient>
+  <g id="tree"><path d="M0 0v-80" stroke="#252251" stroke-width="3"/><path d="M0-8Q-20-10-5-98Q0-125 5-98Q21-10 0-8" fill="#26214e"/></g>
+  <g id="house"><path fill="#fff1ca" d="M0 0v-34l17-15 17 15v34"/><path fill="#ed938a" d="M34 0v-34h45V0"/><path fill="#b63843" d="M17-49h45l19 16H34z"/><path fill="#402967" d="M12 0v-17h9V0m23-26h6v9h-6m17-9h6v9h-6"/></g>
+  <path id="bird" d="M-12 0Q-4-1 0 5Q2-2 11-4" stroke="#312750" stroke-linecap="round" stroke-width="2.5"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h800v320H0z"/>
+ <circle cx="545" cy="127" r="84" fill="#ff7350"/>
+ <path fill="#fff5e5" d="M215 93q6-11 28-11 8-22 32-17 17-40 62-20 13 6 20 23 29-5 37 13 28-1 35 12zm397-28q10-9 31-9 20-20 42-7 28-35 62 0 22-4 36 16z"/>
+ <use href="#bird" transform="translate(446 44) scale(.75)"/><use href="#bird" transform="translate(412 62)"/><use href="#bird" transform="translate(463 73) scale(.55)"/>
+ <path fill="#b39adc" d="M0 178Q120 94 280 156T566 147Q667 96 800 111v209H0"/>
+ <path fill="#8a76d0" d="M0 190Q255 200 370 152T640 171L800 185V320H0"/>
+ <path fill="#6855bc" d="M0 244Q122 122 326 187T800 178V320H0"/>
+ <path fill="#ffac74" d="M218 299Q438 174 604 182L800 214V320H218"/>
+ <path fill="#ffda98" d="M454 320Q636 235 488 225T520 184Q415 213 512 214T589 320"/>
+ <use href="#tree" transform="translate(650 194) scale(.75)"/><use href="#tree" transform="translate(675 189) scale(1.1)"/>
+ <use href="#house" transform="translate(604 193) scale(.78)"/><use href="#house" transform="translate(552 193)"/>
+ <path fill="#46399b" d="M481 182Q560 202 681 154Q756 127 800 143V320H653Q726 229 481 182"/>
+ <path d="M625 200Q722 164 800 174M668 229Q743 191 800 196M687 250Q746 221 800 222" stroke="#7361c7" stroke-width="7"/>
+ <use href="#tree" transform="translate(348 252) scale(1.2)"/><use href="#tree" transform="translate(316 260) scale(.86)"/>
+ <use href="#tree" transform="translate(728 270) scale(1.55)"/><use href="#tree" transform="translate(769 270) scale(1.95)"/>
+ <path fill="#302664" d="M0 295Q243 179 506 320H0M557 320Q653 226 800 250V320"/>
+ <path d="M141 308Q268 250 380 286M251 320Q377 282 457 320" stroke="#5644a3" stroke-width="9"/>
+ <path fill="url(#fade)" d="M0 0h800v320H0z"/>
+</svg>

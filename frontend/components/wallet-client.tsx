@@ -1,406 +1,660 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
-  Activity as ActivityIcon,
+  ArrowDownLeft,
+  ArrowUpRight,
+  ArrowRight,
   Bell,
-  BellRing,
   Check,
-  ChevronLeft,
   ChevronRight,
-  CircleHelp,
-  Copy,
   Eye,
   EyeOff,
-  Flashlight,
   Heart,
-  Home,
-  LockKeyhole,
+  History,
   LogOut,
   MapPin,
-  Minus,
-  Plus,
+  QrCode,
+  ScanLine,
   Search,
-  ShieldCheck,
   Store,
-  UserRound
+  Wallet,
+  X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { ItoLogo } from "@/components/ito-logo";
 
-type Screen = "welcome" | "signin" | "home" | "activity" | "scan" | "use" | "success" | "stores" | "profile";
-type NavScreen = "home" | "activity" | "scan" | "stores" | "profile";
-type ActivityFilter = "Todos" | "Recebidos" | "Usados";
-type ScanMode = "receipt" | "tokens";
-
-const tokenRows = [
-  { brand: "O Boticário", mark: "O", ticker: "BOT", amount: "36,20", value: "R$ 36,20", tone: "boticario" },
-  { brand: "Natura", mark: "natura", ticker: "NAT", amount: "28,50", value: "R$ 28,50", tone: "natura" },
-  { brand: "Americanas", mark: "a", ticker: "AME", amount: "12,10", value: "R$ 12,10", tone: "americanas" }
+const programs = [
+  { name: "O Boticário", code: "BOT", category: "Beleza", rate: 4, distance: "1,2", cents: 3620, mark: "B" },
+  { name: "Natura", code: "NAT", category: "Beleza", rate: 5, distance: "0,8", cents: 2850, mark: "natura" },
+  {
+    name: "Americanas",
+    code: "AME",
+    category: "Departamento",
+    rate: 3,
+    distance: "2,4",
+    cents: 1210,
+    mark: "a",
+  },
 ];
-
-const activities = [
-  { date: "15 de maio", brand: "Natura", mark: "natura", description: "Compra na Natura", time: "10:32", amount: "+12,40 NAT", value: "≈ R$ 12,40", kind: "earned", tone: "natura" },
-  { date: "15 de maio", brand: "O Boticário", mark: "O", description: "Tokens utilizados", time: "09:18", amount: "−30 BOT", value: "≈ R$ 30,00", kind: "used", tone: "boticario" },
-  { date: "14 de maio", brand: "Americanas", mark: "a", description: "Compra na Americanas", time: "16:45", amount: "+6,10 AME", value: "≈ R$ 6,10", kind: "earned", tone: "americanas" },
-  { date: "12 de maio", brand: "Natura", mark: "natura", description: "Compra na Natura", time: "14:06", amount: "+8,50 NAT", value: "≈ R$ 8,50", kind: "earned", tone: "natura" },
-  { date: "10 de maio", brand: "O Boticário", mark: "O", description: "Compra no O Boticário", time: "11:20", amount: "+14,20 BOT", value: "≈ R$ 14,20", kind: "earned", tone: "boticario" }
+type Entry = { id: number; delta: number; date: string; purchase?: number; balanceAfter?: number };
+const historySeed: Entry[] = [
+  { id: 1, delta: 1240, date: "15 de maio · 10:32" },
+  { id: 0, delta: -3000, date: "15 de maio · 09:18" },
+  { id: 2, delta: 610, date: "14 de maio · 16:45" },
+  { id: 1, delta: 850, date: "12 de maio · 14:06" },
+  { id: 0, delta: 1420, date: "10 de maio · 11:20" },
+];
+const tabs = [
+  { key: "home", label: "Carteira", icon: Wallet },
+  { key: "stores", label: "Explorar", icon: Store },
+  { key: "activity", label: "Extrato", icon: History },
 ] as const;
+type Tab = (typeof tabs)[number]["key"];
+const panels = [
+  "profile",
+  "notifications",
+  "scan",
+  "checkout",
+  "use",
+  "choose",
+  "success",
+  "detail",
+  "entry",
+  "welcome",
+  "signin",
+] as const;
+type Panel = (typeof panels)[number];
+const number = (cents: number) =>
+  (cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (cents: number) => "R$ " + number(cents);
+// In the demo ledger, one whole benefit unit represents one cent of discount.
+function parseCents(value: string) {
+  if (!/^\d{1,7}([.,]\d{1,2})?$/.test(value)) return 0;
+  const [whole, fraction = ""] = value.split(/[.,]/);
+  return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+}
 
-const formatAmount = (value: number) => value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const formatCurrency = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function decimalInput(cents: number) {
+  return (cents / 100).toFixed(2).replace(".", ",");
+}
+const normalize = (s: string) =>
+  s
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-function navigateTo(screen: Screen, setScreen: (screen: Screen) => void) {
-  setScreen(screen);
-  window.scrollTo({ top: 0, behavior: "auto" });
+function Mark({ id }: { id: number }) {
+  return (
+    <span aria-hidden className={"iw-mark iw-" + programs[id].code}>
+      {programs[id].mark}
+    </span>
+  );
 }
 
 export function WalletClient() {
-  const [screen, setScreen] = useState<Screen>("welcome");
-  const [notice, setNotice] = useState(0);
-  const [toast, setToast] = useState<string | null>(null);
-  const [redeemedAmount, setRedeemedAmount] = useState(25);
+  const [tab, setTab] = useState<Tab>("home");
+  const [panel, show] = useState<Panel | null>(null);
+  const [balances, setBalances] = useState(programs.map((p) => p.cents));
+  const [entries, setEntries] = useState(historySeed);
+  const [selected, select] = useState(1);
+  const [entry, setEntry] = useState(historySeed[0]);
+  const [favorites, setFavorites] = useState([1]);
+  const [hidden, hide] = useState(false);
+  const [query, search] = useState("");
+  const [filter, filterBy] = useState("Todos");
+  const [purchaseText, setPurchaseText] = useState("100,00");
+  const [discountText, setDiscountText] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const brand = programs[selected];
+  const balance = balances[selected];
+  const purchase = parseCents(purchaseText);
+  const limit = Math.min(purchase, balance);
+  const amount = discountText === null ? limit : parseCents(discountText);
+  const validDiscount = amount > 0 && amount <= limit;
+  const cashback = Math.round((purchase * brand.rate) / 100);
+  const total = balances.reduce((sum, n) => sum + n, 0);
+  const term = normalize(query);
+  const display = (value: number) => (hidden ? "••••" : money(value));
+  const home = tab === "home";
+  const locked = panel === "welcome" || panel === "signin";
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("screen") as Screen | null;
-    const valid: Screen[] = ["welcome", "signin", "home", "activity", "scan", "use", "success", "stores", "profile"];
-    if (requested && valid.includes(requested)) setScreen(requested);
+    const key = new URLSearchParams(location.search).get("screen");
+    const page = tabs.find((t) => t.key === key);
+    if (page) setTab(page.key);
+    const initial = panels.find((p) => p === key);
+    if (initial === "success") show("entry");
+    else if (initial) show(initial);
   }, []);
-
   useEffect(() => {
-    if (!toast) return;
-    const timeout = window.setTimeout(() => setToast(null), 3200);
-    return () => window.clearTimeout(timeout);
-  }, [toast]);
+    const el = dialog.current;
+    if (!el) return;
+    if (panel) {
+      if (!el.open) el.showModal();
+      el.scrollTop = 0;
+      el.querySelector("h2")?.focus();
+    } else el.close();
+  }, [panel]);
 
-  const go = (next: Screen) => navigateTo(next, setScreen);
-  const hasHeader = ["home", "activity", "profile", "stores"].includes(screen);
-  const hasNav = ["home", "activity", "scan", "stores", "profile"].includes(screen);
+  function clear() {
+    search("");
+    filterBy("Todos");
+  }
+  function go(next: Tab) {
+    clear();
+    setTab(next);
+    show(null);
+    window.scrollTo(0, 0);
+  }
+  function openProgram(id: number, next: Panel) {
+    select(id);
+    setPurchaseText("100,00");
+    setDiscountText(null);
+    show(next);
+  }
+  function simulate() {
+    if (!purchase || (panel === "use" ? !validDiscount : !cashback)) return;
+    const delta = panel === "use" ? -amount : cashback;
+    const timestamp = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    const item = {
+      id: selected,
+      delta,
+      purchase,
+      balanceAfter: balance + delta,
+      date: timestamp + " · Simulação",
+    };
+    setEntry(item);
+    setEntries((prev) => [item, ...prev]);
+    setBalances((prev) => prev.map((n, i) => (i === selected ? n + delta : n)));
+    show("success");
+  }
 
-  return (
-    <div className="ito-reference-stage">
-      <div className={`ito-reference-app screen-${screen}`}>
-        {hasHeader && <AppHeader notifications={notice} onBell={() => { setNotice((value) => value + 1); setToast("Tudo certo por aqui. Nenhuma nova notificação."); }} />}
-
-        <main className="reference-content">
-          {screen === "welcome" && <WelcomeScreen onStart={() => go("home")} onSignIn={() => go("signin")} />}
-          {screen === "signin" && <SignInScreen onBack={() => go("welcome")} onSignIn={() => go("home")} onFeedback={setToast} />}
-          {screen === "home" && <HomeScreen onActivity={() => go("activity")} onStores={() => go("stores")} />}
-          {screen === "activity" && <ActivityScreen />}
-          {screen === "scan" && <ScanScreen onUse={() => go("use")} onFeedback={setToast} />}
-          {screen === "use" && <UseTokensScreen onBack={() => go("home")} onConfirm={(amount) => { setRedeemedAmount(amount); go("success"); }} />}
-          {screen === "success" && <SuccessScreen amount={redeemedAmount} onDone={() => go("home")} onActivity={() => go("activity")} />}
-          {screen === "stores" && <StoresScreen onFeedback={setToast} />}
-          {screen === "profile" && <ProfileScreen onSignOut={() => go("welcome")} onFeedback={setToast} />}
-        </main>
-
-        {hasNav && <BottomNav active={screen as NavScreen} onNavigate={go} />}
-        {toast && <div className="ref-toast" role="status" aria-live="polite">{toast}</div>}
-      </div>
+  const results = programs
+    .map((p, id) => ({ ...p, id }))
+    .filter(
+      (p) =>
+        (filter === "Todos" ||
+          filter === p.category ||
+          (filter === "Favoritos" && favorites.includes(p.id))) &&
+        normalize([p.name, p.category, p.code].join(" ")).includes(term),
+    );
+  const movements = home
+    ? entries.slice(0, 3)
+    : entries.filter((e) => {
+        const p = programs[e.id];
+        const label = e.delta > 0 ? "Recebidos Cashback Compra" : "Usados Resgate Tokens utilizados";
+        return (
+          (filter === "Todos" || (filter === "Recebidos") === e.delta > 0) &&
+          normalize([p.name, p.code, label, money(Math.abs(e.delta)), e.date].join(" ")).includes(term)
+        );
+      });
+  const empty = (
+    <div className="iw-empty" role="status">
+      Nenhum resultado encontrado.<button onClick={clear}>Limpar filtros</button>
     </div>
   );
-}
+  const titles = {
+    profile: "Minha conta",
+    notifications: "Notificações",
+    scan: "Registrar nota",
+    use: "Usar saldo",
+    checkout: "Meu QR no caixa",
+    choose: "Selecione a loja da compra",
+    detail: brand.name,
+    entry: "Detalhes do lançamento",
+    success: entry.delta > 0 ? "Cashback adicionado" : "Desconto aplicado",
+    welcome: "Boas-vindas à ITO",
+    signin: "Acesso de demonstração",
+  };
 
-function AppHeader({ notifications, onBell, inverse = false }: { notifications?: number; onBell?: () => void; inverse?: boolean }) {
   return (
-    <header className={`ref-header${inverse ? " ref-header--inverse" : ""}`}>
-      <button className="ref-bell" aria-label="Notificações" onClick={onBell}>
-        <Bell />
-        <span className="ref-bell-dot" />
-        {!!notifications && <span className="sr-only">{notifications} notificações</span>}
-      </button>
-    </header>
-  );
-}
-
-function WelcomeScreen({ onStart, onSignIn }: { onStart: () => void; onSignIn: () => void }) {
-  return (
-    <section className="welcome-screen">
-      <div className="welcome-logo"><ItoLogo /></div>
-      <div className="welcome-copy">
-        <h1>Junte tokens das suas marcas.<br />Use como cashback.</h1>
-        <p>Acumule tokens nas suas lojas favoritas e use para pagar menos nas próximas compras.</p>
-      </div>
-      <ConnectionArtwork />
-      <div className="welcome-actions">
-        <button className="ref-primary" onClick={onStart}>Começar</button>
-        <button className="ref-secondary" onClick={onSignIn}>Entrar</button>
-      </div>
-      <p className="welcome-tagline">Seus tokens. Mais benefícios. Conexões de verdade.</p>
-    </section>
-  );
-}
-
-function ConnectionArtwork() {
-  return (
-    <div className="connection-art" aria-hidden="true">
-      <span className="orbit orbit-one" />
-      <span className="orbit orbit-two" />
-      <span className="orbit orbit-three" />
-      <span className="connection-line connection-line-one" />
-      <span className="connection-line connection-line-two" />
-      <span className="connection-node node-solid node-a" />
-      <span className="connection-node node-ring node-b" />
-      <span className="connection-node node-solid node-c" />
-      <span className="connection-node node-ring node-d" />
-      <span className="connection-core"><span /></span>
-    </div>
-  );
-}
-
-function SignInScreen({ onBack, onSignIn, onFeedback }: { onBack: () => void; onSignIn: () => void; onFeedback: (message: string) => void }) {
-  const [passwordVisible, setPasswordVisible] = useState(false);
-  return (
-    <section className="signin-screen">
-      <button className="back-link" onClick={onBack} aria-label="Voltar"><ChevronLeft /></button>
-      <div className="signin-logo"><ItoLogo /></div>
-      <div className="signin-heading"><h1>Que bom ter você de volta</h1><p>Entre para continuar usando seus tokens.</p></div>
-      <form className="signin-form" onSubmit={(event) => { event.preventDefault(); onSignIn(); }}>
-        <label className="ref-field"><UserRound /><input aria-label="E-mail, CPF ou telefone" placeholder="E-mail, CPF ou telefone" autoComplete="username" /></label>
-        <label className="ref-field"><LockKeyhole /><input aria-label="Senha" placeholder="Senha" type={passwordVisible ? "text" : "password"} autoComplete="current-password" /><button type="button" onClick={() => setPasswordVisible((value) => !value)} aria-label={passwordVisible ? "Ocultar senha" : "Mostrar senha"}>{passwordVisible ? <EyeOff /> : <Eye />}</button></label>
-        <button className="forgot-password" type="button" onClick={() => onFeedback("A recuperação de senha será habilitada no piloto.")}>Esqueci minha senha</button>
-        <button className="ref-primary" type="submit">Entrar</button>
-      </form>
-      <div className="signin-divider"><span />ou continue com<span /></div>
-      <div className="social-actions">
-        <button onClick={() => onFeedback("O acesso com Google será habilitado no piloto.")}><b className="google-mark">G</b>Continuar com Google</button>
-        <button onClick={() => onFeedback("O acesso com Apple será habilitado no piloto.")}><b className="apple-mark">●</b>Continuar com Apple</button>
-      </div>
-      <p className="create-account">Ainda não tem uma conta? <button onClick={() => onFeedback("A criação de conta será habilitada no piloto.")}>Criar conta</button></p>
-    </section>
-  );
-}
-
-function HomeScreen({ onActivity, onStores }: { onActivity: () => void; onStores: () => void }) {
-  return (
-    <section className="home-reference-screen">
-      <div className="home-greeting"><span>Bom dia,</span><h1>Gustavo</h1></div>
-      <p className="home-status"><b>3 programas ativos</b><span aria-hidden="true" />2 benefícios disponíveis</p>
-      <SectionTitle title="Tokens" action="Ver todos" onAction={onActivity} />
-      <div className="token-list-card">
-        {tokenRows.map((token) => <TokenListRow key={token.ticker} token={token} onClick={onStores} />)}
-      </div>
-      <SectionTitle title="Atividade recente" action="Ver todas" onAction={onActivity} />
-      <div className="recent-card">
-        {activities.slice(0, 3).map((item) => <ActivityRow item={item} key={`${item.brand}-${item.time}`} compact />)}
-      </div>
-    </section>
-  );
-}
-
-function SectionTitle({ title, action, onAction }: { title: string; action: string; onAction: () => void }) {
-  return <div className="ref-section-title"><h2>{title}</h2><button onClick={onAction}>{action}</button></div>;
-}
-
-function BrandMark({ tone, mark }: { tone: string; mark: string }) {
-  return <span className={`brand-mark brand-mark--${tone}`} aria-hidden="true">{mark}</span>;
-}
-
-function TokenListRow({ token, onClick }: { token: (typeof tokenRows)[number]; onClick: () => void }) {
-  return (
-    <button className="token-list-row" onClick={onClick}>
-      <BrandMark tone={token.tone} mark={token.mark} />
-      <span className="token-brand"><b>{token.brand}</b></span>
-      <span className="token-value"><b>{token.amount} <small>{token.ticker}</small></b><small>{token.value}</small></span>
-      <ChevronRight />
-    </button>
-  );
-}
-
-function ActivityRow({ item, compact = false }: { item: (typeof activities)[number]; compact?: boolean }) {
-  return (
-    <article className={`ref-activity-row${compact ? " ref-activity-row--compact" : ""}`}>
-      <BrandMark tone={item.tone} mark={item.mark} />
-      <span className="activity-copy"><b>{item.description}</b><small>{item.time}</small></span>
-      <span className={`activity-amount activity-amount--${item.kind}`}><b>{item.amount}</b><small>{item.value}</small></span>
-      {!compact && <ChevronRight />}
-    </article>
-  );
-}
-
-function ActivityScreen() {
-  const [filter, setFilter] = useState<ActivityFilter>("Todos");
-  const filtered = activities.filter((item) => filter === "Todos" || (filter === "Recebidos" ? item.kind === "earned" : item.kind === "used"));
-  const grouped = filtered.reduce<Record<string, (typeof activities)[number][]>>((acc, item) => {
-    (acc[item.date] ??= []).push(item);
-    return acc;
-  }, {});
-  return (
-    <section className="activity-reference-screen">
-      <h1>Atividade</h1>
-      <div className="activity-tabs">
-        {(["Todos", "Recebidos", "Usados"] as ActivityFilter[]).map((item) => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
-      </div>
-      <div className="activity-groups">
-        {Object.entries(grouped).map(([date, items]) => (
-          <section className="activity-group" key={date}>
-            <h2>{date}</h2>
-            <div>{items.map((item) => <ActivityRow item={item} key={`${item.brand}-${item.time}`} />)}</div>
+    <div className="iw">
+      <header className="iw-top">
+        <div className="iw-wrap">
+          <button className="iw-logo" aria-label="ITO, início" onClick={() => go("home")}>
+            <Image src="/ito-assets/brand/ito-logo-coral.svg" width={84} height={44} alt="" priority />
+          </button>
+          <nav aria-label="Navegação principal">
+            {tabs.map(({ key, label, icon: Icon }) => (
+              <button key={key} aria-current={tab === key ? "page" : undefined} onClick={() => go(key)}>
+                <Icon />
+                {label}
+              </button>
+            ))}
+          </nav>
+          <button className="iw-circle" aria-label="Notificações" onClick={() => show("notifications")}>
+            <Bell />
+          </button>
+          <button className="iw-avatar" aria-label="Minha conta" onClick={() => show("profile")}>
+            GD
+          </button>
+        </div>
+      </header>
+      <div className="iw-wrap iw-content">
+        <div className="iw-heading">
+          <h1>{home ? "Olá, Gustavo" : tab === "stores" ? "Explorar lojas" : "Extrato"}</h1>
+          {home && <span>Conta demo</span>}
+        </div>
+        {home ? (
+          <section className="iw-hero">
+            <div>
+              Total em benefícios{" "}
+              <button aria-label={hidden ? "Mostrar saldo" : "Ocultar saldo"} onClick={() => hide(!hidden)}>
+                {hidden ? <EyeOff /> : <Eye />}
+              </button>
+            </div>
+            <strong>{display(total)}</strong>
+            <p>Use o saldo de cada marca nas compras daquela loja.</p>
+            <footer>
+              <button className="iw-primary" onClick={() => show("checkout")}>
+                <QrCode />
+                Meu QR no caixa
+              </button>
+              <button className="iw-secondary" onClick={() => openProgram(selected, "scan")}>
+                <ScanLine />
+                Registrar nota
+              </button>
+            </footer>
           </section>
-        ))}
+        ) : (
+          <section className="iw-tools">
+            <label>
+              <Search />
+              <input
+                type="search"
+                aria-label="Busca"
+                placeholder={tab === "stores" ? "Loja ou categoria" : "Loja, descrição ou valor"}
+                value={query}
+                onChange={(e) => search(e.target.value)}
+              />
+            </label>
+            <div>
+              {(tab === "stores"
+                ? ["Todos", "Favoritos", "Beleza", "Departamento"]
+                : ["Todos", "Recebidos", "Usados"]
+              ).map((f) => (
+                <button key={f} aria-pressed={filter === f} onClick={() => filterBy(f)}>
+                  {f}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+        <div className={home ? "iw-columns" : "iw-single"}>
+          {home && (
+            <section>
+              <div className="iw-title">
+                <h2>Meus programas</h2>
+                <button onClick={() => go("stores")}>
+                  Explorar <ArrowRight />
+                </button>
+              </div>
+              <div className="iw-list">
+                {programs.map((p, id) => (
+                  <button key={p.code} className="iw-row" onClick={() => openProgram(id, "detail")}>
+                    <Mark id={id} />
+                    <span>
+                      {p.name}
+                      <small>{p.rate}% de cashback</small>
+                    </span>
+                    <b>
+                      {display(balances[id])}
+                      <small>Disponível na loja</small>
+                    </b>
+                    <ChevronRight />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          {tab === "stores" ? (
+            <section>
+              <p className="iw-location">
+                <MapPin />
+                Curitiba, PR
+              </p>
+              <div className="iw-shops">
+                {results.map((p) => (
+                  <article key={p.code}>
+                    <button
+                      aria-label={"Favoritar " + p.name}
+                      aria-pressed={favorites.includes(p.id)}
+                      className="iw-heart"
+                      onClick={() =>
+                        setFavorites((ids) =>
+                          ids.includes(p.id) ? ids.filter((i) => i !== p.id) : [...ids, p.id],
+                        )
+                      }
+                    >
+                      <Heart />
+                    </button>
+                    <button onClick={() => openProgram(p.id, "detail")}>
+                      <Mark id={p.id} />
+                      <h2>{p.name}</h2>
+                      <p>
+                        {p.category} · {p.distance} km
+                      </p>
+                      <b>
+                        {p.rate}% de cashback <ArrowRight />
+                      </b>
+                    </button>
+                  </article>
+                ))}
+              </div>
+              {!results.length && empty}
+            </section>
+          ) : (
+            <section>
+              {home && (
+                <div className="iw-title">
+                  <h2>Últimas movimentações</h2>
+                  <button onClick={() => go("activity")}>
+                    Ver tudo <ArrowRight />
+                  </button>
+                </div>
+              )}
+              <div className="iw-list">
+                {movements.map((e, i) => (
+                  <button
+                    key={i}
+                    className="iw-row"
+                    onClick={() => {
+                      setEntry(e);
+                      show("entry");
+                    }}
+                  >
+                    {e.delta > 0 ? (
+                      <i className="iw-in">
+                        <ArrowDownLeft />
+                      </i>
+                    ) : (
+                      <i>
+                        <ArrowUpRight />
+                      </i>
+                    )}
+                    <span>
+                      {programs[e.id].name}
+                      <small>{e.date}</small>
+                    </span>
+                    <b className={e.delta > 0 ? "iw-gain" : ""}>
+                      {hidden ? "••••" : (e.delta > 0 ? "+ " : "− ") + money(Math.abs(e.delta))}
+                      <small>{e.delta > 0 ? "Cashback" : "Resgate"}</small>
+                    </b>
+                  </button>
+                ))}
+              </div>
+              {!movements.length && empty}
+            </section>
+          )}
+        </div>
       </div>
-      <div className="end-list"><span />Fim da lista<span /></div>
-    </section>
-  );
-}
-
-function ScanScreen({ onUse, onFeedback }: { onUse: () => void; onFeedback: (message: string) => void }) {
-  const [flash, setFlash] = useState(false);
-  const [mode, setMode] = useState<ScanMode>("receipt");
-  function toggleFlash() {
-    const nextFlash = !flash;
-    setFlash(nextFlash);
-    onFeedback(nextFlash ? "Flash ativado." : "Flash desativado.");
-  }
-  return (
-    <section className={`scan-reference-screen${flash ? " flash-on" : ""}`}>
-      <AppHeader inverse />
-      <div className="scan-mode-switch" role="group" aria-label="Modo de leitura">
-        <button className={mode === "receipt" ? "active" : ""} aria-pressed={mode === "receipt"} onClick={() => setMode("receipt")}>Nota fiscal</button>
-        <button className={mode === "tokens" ? "active" : ""} aria-pressed={mode === "tokens"} onClick={() => setMode("tokens")}>Usar tokens</button>
-      </div>
-      <div className="scan-copy">
-        <h1>{mode === "receipt" ? "Escaneie o QR Code da nota fiscal" : "Escaneie o QR Code da loja"}</h1>
-        <p>{mode === "receipt" ? "Receba tokens da marca pela sua compra." : "Use os tokens dessa marca como cashback."}</p>
-      </div>
-      <button className="scan-window" aria-label={mode === "receipt" ? "Escanear QR Code da nota fiscal" : "Escanear QR Code para usar tokens"} onClick={() => mode === "receipt" ? onFeedback("Nota fiscal verificada. Os tokens serão creditados após a confirmação.") : onUse()}>
-        <span className="scan-corner corner-a" /><span className="scan-corner corner-b" /><span className="scan-corner corner-c" /><span className="scan-corner corner-d" />
-        <ReceiptMock mode={mode} />
-        <i className="scan-beam" />
-      </button>
-      <div className="scan-tools">
-        <button className={flash ? "active" : ""} aria-pressed={flash} onClick={toggleFlash}><span><Flashlight /></span><b>Flash</b></button>
-      </div>
-    </section>
-  );
-}
-
-function ReceiptMock({ mode }: { mode: ScanMode }) {
-  return (
-    <div className="receipt-mock" aria-hidden="true">
-      <span className="receipt-brand">{mode === "receipt" ? "NFC-e" : "natura"}</span>
-      <i /><i /><i /><i />
-      <div className="receipt-qr"><b /><b /><b /><b /><b /><b /><b /><b /><b /><b /><b /><b /></div>
-      <small>{mode === "receipt" ? "RECEBA TOKENS DA LOJA" : "USE TOKENS NAT"}</small>
+      <dialog
+        ref={dialog}
+        aria-labelledby="iw-dialog-title"
+        onCancel={(e) => {
+          e.preventDefault();
+          if (!locked) show(null);
+        }}
+        onClick={(e) => {
+          if (!locked && e.target === dialog.current) show(null);
+        }}
+      >
+        {panel && (
+          <div className="iw-sheet">
+            {!locked && (
+              <button className="iw-close" aria-label="Fechar" onClick={() => show(null)}>
+                <X />
+              </button>
+            )}
+            <h2 id="iw-dialog-title" tabIndex={-1}>
+              {titles[panel]}
+            </h2>
+            {panel === "checkout" && (
+              <>
+                <p>Apresente seu QR antes de pagar para consultar os benefícios da loja.</p>
+                <div className="iw-checkout-code">
+                  <img
+                    src="/ito-assets/checkout-demo.svg"
+                    width={192}
+                    height={192}
+                    alt="QR de identificação da conta demo"
+                  />
+                  <b>DEMO-0001</b>
+                </div>
+                <p>Este código identifica uma conta de demonstração no simulador.</p>
+                <button className="iw-primary" onClick={() => show("choose")}>
+                  Simular atendimento no caixa
+                </button>
+              </>
+            )}
+            {panel === "choose" && (
+              <p>Confira quanto pode usar em cada loja. Selecione a loja para simular o desconto.</p>
+            )}
+            {panel === "choose" &&
+              programs.map((p, id) => (
+                <button
+                  key={id}
+                  className="iw-row"
+                  disabled={!balances[id]}
+                  onClick={() => openProgram(id, "use")}
+                >
+                  <Mark id={id} />
+                  <span>{p.name}</span>
+                  <b>{money(balances[id])}</b>
+                  <ChevronRight />
+                </button>
+              ))}
+            {panel === "detail" && (
+              <>
+                <Mark id={selected} />
+                <strong>{money(balance)}</strong>
+                <p>Disponíveis para usar como desconto em {brand.name}.</p>
+                <p>
+                  {brand.rate}% de cashback · {brand.distance} km
+                </p>
+                <button
+                  className="iw-primary"
+                  disabled={!balance}
+                  onClick={() => openProgram(selected, "use")}
+                >
+                  Usar saldo
+                </button>
+                <button className="iw-secondary" onClick={() => openProgram(selected, "scan")}>
+                  Registrar nota
+                </button>
+                <button
+                  onClick={() => {
+                    go("activity");
+                    search(brand.name);
+                  }}
+                >
+                  Ver extrato desta loja
+                </button>
+              </>
+            )}
+            {(panel === "scan" || panel === "use") && (
+              <>
+                <p>Simulação válida até recarregar a página.</p>
+                <label>
+                  Valor da compra (R$)
+                  <input
+                    className="iw-money"
+                    inputMode="decimal"
+                    value={purchaseText}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setPurchaseText(e.target.value)}
+                    aria-invalid={!purchase}
+                  />
+                </label>
+                {!purchase && (
+                  <p role="alert">Digite um valor positivo, como 45,90, sem separador de milhar.</p>
+                )}
+                {panel === "scan" ? (
+                  <>
+                    <label>
+                      Loja da nota
+                      <select value={selected} onChange={(e) => select(Number(e.target.value))}>
+                        {programs.map((p, id) => (
+                          <option key={id} value={id}>
+                            {p.name} · {p.rate}% de cashback
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <div className="iw-summary">
+                      <span>Você recebe</span>
+                      <b>{money(cashback)}</b>
+                    </div>
+                    {!!purchase && !cashback && (
+                      <p role="status">O cashback desta compra é inferior a um centavo.</p>
+                    )}
+                    <button className="iw-primary" disabled={!cashback} onClick={simulate}>
+                      Simular leitura da nota
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="iw-store-balance">
+                      <Mark id={selected} />
+                      <div>
+                        {brand.name}
+                        <b>{money(balance)} disponíveis</b>
+                      </div>
+                    </div>
+                    <label>
+                      Desconto (R$)
+                      <input
+                        className="iw-money"
+                        inputMode="decimal"
+                        value={discountText ?? decimalInput(limit)}
+                        onFocus={(e) => e.target.select()}
+                        onChange={(e) => setDiscountText(e.target.value)}
+                        aria-invalid={!validDiscount}
+                      />
+                    </label>
+                    <div className="iw-presets">
+                      <button
+                        disabled={limit < 2}
+                        onClick={() => setDiscountText(decimalInput(Math.floor(limit / 2)))}
+                      >
+                        Usar metade
+                      </button>
+                      <button onClick={() => setDiscountText(null)}>Usar máximo</button>
+                    </div>
+                    {validDiscount ? (
+                      <div className="iw-receipt" aria-live="polite">
+                        <p>
+                          Saldo após o uso <b>{money(balance - amount)}</b>
+                        </p>
+                        <p>
+                          Restante a pagar <b>{money(purchase - amount)}</b>
+                        </p>
+                      </div>
+                    ) : (
+                      !!purchase && <p role="alert">Informe um desconto de R$ 0,01 até {money(limit)}.</p>
+                    )}
+                    <button className="iw-primary" disabled={!validDiscount} onClick={simulate}>
+                      Confirmar simulação
+                    </button>
+                  </>
+                )}
+              </>
+            )}
+            {(panel === "success" || panel === "entry") && (
+              <>
+                {panel === "success" && <Check />}
+                <strong>
+                  {entry.delta > 0 ? "+" : "−"} {money(Math.abs(entry.delta))}
+                </strong>
+                <p>
+                  {programs[entry.id].name}
+                  <br />
+                  {entry.date}
+                </p>
+                {entry.purchase !== undefined && entry.balanceAfter !== undefined && (
+                  <div className="iw-receipt">
+                    <p>
+                      Compra <b>{money(entry.purchase)}</b>
+                    </p>
+                    {entry.delta < 0 && (
+                      <p>
+                        Restante a pagar <b>{money(entry.purchase + entry.delta)}</b>
+                      </p>
+                    )}
+                    <p>
+                      Saldo após a operação <b>{money(entry.balanceAfter)}</b>
+                    </p>
+                  </div>
+                )}
+                {panel === "success" && (
+                  <button className="iw-secondary" onClick={() => go("activity")}>
+                    Ver extrato
+                  </button>
+                )}
+                <button className="iw-primary" onClick={() => show(null)}>
+                  Concluir
+                </button>
+              </>
+            )}
+            {panel === "notifications" && <p>Você não tem novas notificações.</p>}
+            {panel === "profile" && (
+              <>
+                <p>
+                  Gustavo Doki
+                  <br />
+                  gustavo@ito.app
+                </p>
+                <button
+                  className="iw-secondary"
+                  onClick={() => {
+                    go("stores");
+                    filterBy("Favoritos");
+                  }}
+                >
+                  <Heart />
+                  Lojas favoritas
+                </button>
+                <details>
+                  <summary>Como funciona o cashback?</summary>
+                  <p>
+                    Registre uma nota da loja para ganhar cashback. Use o saldo na mesma marca para reduzir o
+                    valor da próxima compra.
+                  </p>
+                </details>
+                <p>Conta de demonstração. Nenhum pagamento é realizado.</p>
+                <button
+                  className="iw-secondary"
+                  onClick={() => {
+                    setBalances(programs.map((p) => p.cents));
+                    setEntries(historySeed);
+                    setFavorites([1]);
+                    hide(false);
+                    go("home");
+                    show("welcome");
+                  }}
+                >
+                  <LogOut />
+                  Sair da demonstração
+                </button>
+              </>
+            )}
+            {locked && (
+              <>
+                <p>
+                  {panel === "welcome"
+                    ? "Explore programas de fidelidade e experimente usar cashback nas suas compras."
+                    : "Acesse a carteira de exemplo de Gustavo, sem informar dados pessoais."}
+                </p>
+                <button className="iw-primary" onClick={() => go("home")}>
+                  Abrir demonstração
+                </button>
+                {panel === "welcome" && <button onClick={() => show("signin")}>Sobre o acesso</button>}
+              </>
+            )}
+          </div>
+        )}
+      </dialog>
     </div>
   );
-}
-
-function UseTokensScreen({ onBack, onConfirm }: { onBack: () => void; onConfirm: (amount: number) => void }) {
-  const [amount, setAmount] = useState(25);
-  return (
-    <section className="use-reference-screen">
-      <header className="simple-header"><button onClick={onBack} aria-label="Voltar"><ChevronLeft /></button><h1>Usar tokens</h1><span /></header>
-      <h2>Compra verificada</h2>
-      <article className="purchase-card"><BrandMark tone="natura" mark="natura" /><div><span>Valor da compra<strong>R$ 100,00</strong></span><span>Data da compra<strong>16 de maio de 2025 · 10:32</strong></span></div></article>
-      <article className="rules-card"><div><span>Saldo disponível</span><strong>28,50 NAT</strong></div><i /><div><span>Regra de uso</span><strong>1 NAT = R$ 1,00</strong></div></article>
-      <h2>Escolha quantos tokens NAT usar</h2>
-      <article className="amount-card">
-        <div className="amount-controls"><button onClick={() => setAmount((value) => Math.max(0, value - 1))} aria-label="Diminuir"><Minus /></button><strong>{formatAmount(amount)} <small>NAT</small></strong><button onClick={() => setAmount((value) => Math.min(28.5, value + 1))} aria-label="Aumentar"><Plus /></button></div>
-        <p>Disponível: 28,50 NAT</p>
-        <input aria-label="Quantidade de tokens a usar" type="range" min="0" max="28.5" step="0.5" value={amount} onChange={(event) => setAmount(Number(event.target.value))} />
-        <div className="range-labels"><span>0</span><span>14,25</span><span>28,50</span></div>
-      </article>
-      <article className="redemption-summary"><div><span>Você usará</span><strong>{formatAmount(amount)} NAT</strong></div><div><span>Valor do desconto</span><strong className="red">{formatCurrency(amount)}</strong></div><i /><div><span>Restante a pagar</span><strong>{formatCurrency(100 - amount)}</strong></div></article>
-      <button className="ref-primary confirm-use" onClick={() => onConfirm(amount)}>Confirmar uso</button>
-    </section>
-  );
-}
-
-function SuccessScreen({ amount, onDone, onActivity }: { amount: number; onDone: () => void; onActivity: () => void }) {
-  return (
-    <section className="success-reference-screen">
-      <AppHeader />
-      <div className="success-mark"><span><Check /></span><i /><i /></div>
-      <div className="success-heading"><h1>Tokens utilizados com sucesso</h1><p>Sua compra na Natura foi verificada.</p></div>
-      <article className="success-card">
-        <span>Tokens utilizados</span><strong>{formatAmount(amount)} <small>NAT</small></strong><i />
-        <div><span>Desconto aplicado</span><b className="green">{formatCurrency(amount)}</b></div>
-        <div><span>Você pagou</span><b>{formatCurrency(100 - amount)}</b></div>
-      </article>
-      <button className="ref-primary" onClick={onDone}>Concluir</button>
-      <button className="ref-text-button" onClick={onActivity}>Ver atividade</button>
-    </section>
-  );
-}
-
-function ProfileScreen({ onSignOut, onFeedback }: { onSignOut: () => void; onFeedback: (message: string) => void }) {
-  return (
-    <section className="profile-reference-screen">
-      <div className="profile-person"><span className="profile-avatar"><img src="/ito-assets/utility/avatar-placeholder.svg" alt="" /></span><div><h1>Gustavo Doki</h1><p>gustavo@ito.app</p></div><button aria-label="Copy email" onClick={() => { void navigator.clipboard?.writeText("gustavo@ito.app"); onFeedback("Email copied."); }}><Copy /></button></div>
-      <div className="profile-summary" aria-label="Resumo da conta"><div><strong>3</strong><span>programas ativos</span></div><i /><div><strong>1</strong><span>uso neste mês</span></div></div>
-      <div className="profile-menu">
-        <ProfileRow icon={<UserRound />} label="Informações pessoais" onClick={() => onFeedback("As informações pessoais serão conectadas ao backend.")} />
-        <ProfileRow icon={<ShieldCheck />} label="Segurança" onClick={() => onFeedback("As configurações de segurança serão habilitadas no piloto.")} />
-        <ProfileRow icon={<LockKeyhole />} label="Biometria e dispositivos" onClick={() => onFeedback("A biometria e os dispositivos conectados serão habilitados no piloto.")} />
-        <ProfileRow icon={<BellRing />} label="Notificações" onClick={() => onFeedback("As preferências de notificação serão habilitadas no piloto.")} />
-        <ProfileRow icon={<ShieldCheck />} label="Privacidade e termos" onClick={() => onFeedback("Os documentos de privacidade e termos serão exibidos aqui.")} />
-        <ProfileRow icon={<CircleHelp />} label="Ajuda e suporte" onClick={() => onFeedback("Os canais de suporte serão habilitados no piloto.")} />
-        <ProfileRow icon={<CircleHelp />} label="Sobre a ITO" onClick={() => onFeedback("A ITO transforma cada compra em conexão e cada conexão em valor.")} />
-      </div>
-      <button className="signout-card" onClick={onSignOut}><span><LogOut /></span><b>Sair</b><ChevronRight /></button>
-      <p className="app-version">Versão 1.2.0</p>
-    </section>
-  );
-}
-
-function ProfileRow({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
-  return <button onClick={onClick}><span>{icon}</span><b>{label}</b><ChevronRight /></button>;
-}
-
-function StoresScreen({ onFeedback }: { onFeedback: (message: string) => void }) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Todos");
-  const [favorites, setFavorites] = useState<string[]>(["Natura"]);
-  const stores = [
-    { name: "Natura", category: "Beleza", detail: "Beleza e bem-estar", distance: "0,8 km", cashback: "5% de cashback", ticker: "NAT", balance: "28,50 NAT", tone: "natura", mark: "natura" },
-    { name: "O Boticário", category: "Beleza", detail: "Beleza e cosméticos", distance: "1,2 km", cashback: "4% de cashback", ticker: "BOT", balance: "36,20 BOT", tone: "boticario", mark: "O" },
-    { name: "Americanas", category: "Departamento", detail: "Loja de departamentos", distance: "2,4 km", cashback: "3% de cashback", ticker: "AME", balance: "12,10 AME", tone: "americanas", mark: "a" }
-  ];
-  const filteredStores = stores.filter((store) => {
-    const matchesQuery = `${store.name} ${store.detail} ${store.ticker}`.toLowerCase().includes(query.trim().toLowerCase());
-    return matchesQuery && (category === "Todos" || store.category === category);
-  });
-  function toggleFavorite(name: string) {
-    setFavorites((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name]);
-  }
-  return (
-    <section className="stores-reference-screen">
-      <h1>Lojas</h1><p>Onde seus tokens viram benefícios.</p>
-      <label className="store-search"><Search /><span className="sr-only">Buscar lojas</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Loja, categoria ou token" /></label>
-      <div className="store-categories" aria-label="Categorias de lojas">
-        {["Todos", "Beleza", "Departamento"].map((item) => <button key={item} className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
-      </div>
-      <div className="store-location"><MapPin /><span><b>Curitiba, PR</b><small>Lojas perto de você</small></span></div>
-      {filteredStores.length ? (
-        <div className="reference-store-list">{filteredStores.map((item) => (
-          <article className="reference-store-card" key={item.name}>
-            <button className="store-main-action" onClick={() => onFeedback(`Os detalhes de ${item.name} serão habilitados no piloto.`)} aria-label={`Ver detalhes de ${item.name}`}>
-              <BrandMark tone={item.tone} mark={item.mark} />
-              <span><b>{item.name}</b><small>{item.detail} · {item.distance}</small><em>{item.cashback} · {item.ticker}</em><small>Seu saldo: {item.balance}</small></span>
-              <ChevronRight />
-            </button>
-            <button className={`store-favorite${favorites.includes(item.name) ? " active" : ""}`} aria-label={favorites.includes(item.name) ? `Remover ${item.name} dos favoritos` : `Adicionar ${item.name} aos favoritos`} aria-pressed={favorites.includes(item.name)} onClick={() => toggleFavorite(item.name)}><Heart /></button>
-          </article>
-        ))}</div>
-      ) : (
-        <div className="stores-empty"><img src="/ito-assets/illustrations/no-stores.svg" alt="" /><b>Nenhuma loja encontrada</b><p>Tente outro nome ou categoria.</p><button onClick={() => { setQuery(""); setCategory("Todos"); }}>Limpar filtros</button></div>
-      )}
-    </section>
-  );
-}
-
-function BottomNav({ active, onNavigate }: { active: NavScreen; onNavigate: (screen: Screen) => void }) {
-  return (
-    <nav className="ref-bottom-nav" aria-label="Navegação principal">
-      <RefNavItem active={active === "home"} label="Início" icon={<Home />} onClick={() => onNavigate("home")} />
-      <RefNavItem active={active === "activity"} label="Atividade" icon={<ActivityIcon />} onClick={() => onNavigate("activity")} />
-      <button className={`ref-scan-nav${active === "scan" ? " active" : ""}`} aria-current={active === "scan" ? "page" : undefined} onClick={() => onNavigate("scan")}><span><img src="/ito-assets/icons/scan-button.svg" alt="" aria-hidden="true" /></span><b>Scan</b></button>
-      <RefNavItem active={active === "stores"} label="Lojas" icon={<Store />} onClick={() => onNavigate("stores")} />
-      <RefNavItem active={active === "profile"} label="Conta" icon={<UserRound />} onClick={() => onNavigate("profile")} />
-    </nav>
-  );
-}
-
-function RefNavItem({ active, label, icon, onClick }: { active: boolean; label: string; icon: React.ReactNode; onClick: () => void }) {
-  return <button className={active ? "active" : ""} aria-current={active ? "page" : undefined} onClick={onClick}>{icon}<b>{label}</b></button>;
 }
