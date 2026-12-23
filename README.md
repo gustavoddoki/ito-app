@@ -2,9 +2,23 @@
 
 [![CI](https://github.com/gustavoddoki/ito-app/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavoddoki/ito-app/actions/workflows/ci.yml)
 
+**[Experimentar a demo da carteira ITO](https://ito-wallet-demo.pages.dev/)**
+
 MVP full-stack de fidelidade multiempresa. O backend usa PostgreSQL como fonte de verdade financeira e Solana Token-2022 como camada assíncrona de liquidação e auditoria; o frontend Next.js oferece as experiências B2C, B2B e administrativa.
 
 A rota `/wallet` demonstra a experiência do consumidor com dados locais. Ela permite consultar benefícios por loja, simular cashback e resgate e conferir o extrato da sessão. A integração Solana fica no backend e tem um roteiro separado para demonstração na Devnet.
+
+### Build da carteira para Cloudflare
+
+Com Node.js 22 atualizado:
+
+```bash
+npm --prefix frontend ci
+ITO_WALLET_DEMO=1 npm --prefix frontend run build
+node frontend/scripts/stage-wallet-demo.mjs
+```
+
+No PowerShell, use `$env:ITO_WALLET_DEMO = "1"` antes de executar o build. O painel do Cloudflare Pages recebe a pasta `frontend/.next/ito-wallet-demo` por Direct Upload.
 
 ## Arquitetura financeira
 

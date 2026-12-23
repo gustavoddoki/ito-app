@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </header>
           <AppQueryProvider>{children}</AppQueryProvider>
-          <ServiceWorkerRegister />
+          {process.env.ITO_WALLET_DEMO !== "1" && <ServiceWorkerRegister />}
         </div>
       </body>
     </html>

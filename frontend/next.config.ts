@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone"
+  output: process.env.ITO_WALLET_DEMO === "1" ? "export" : "standalone"
 };
 
 export default nextConfig;
